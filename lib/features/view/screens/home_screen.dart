@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:news_app/core/network/result_api.dart';
-import 'package:news_app/features/Home/data/api/home_api.dart';
-
-import 'package:news_app/features/Home/data/model/news_model.dart';
-
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:news_app/features/view/widgets/image_item_widget.dart';
+import 'package:news_app/features/view_model/home_cubit.dart';
+import 'package:news_app/features/view_model/home_state.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -15,14 +13,12 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  List<Articles> articles = [];
-  bool isLoading = false;
-  String errorMassage = "";
-
+  late final HomeCubit _cubit;
   @override
   void initState() {
     super.initState();
-    getNews();
+    _cubit = HomeCubit();
+    _cubit.getNews();
   }
 
   @override
@@ -34,35 +30,37 @@ class _HomeScreenState extends State<HomeScreen> {
         title: Text('News App', style: Theme.of(context).textTheme.bodyLarge),
         centerTitle: true,
       ),
-      body: ListView.builder(
-        itemBuilder: (context, index) {
-          return ImageItemWidget(
-            image: articles[index].urlToImage ?? dummyImage,
-            title: articles[index].title ?? "",
-            onTap: () {},
-          );
+      body: BlocBuilder<HomeCubit, HomeState>(
+        bloc: _cubit,
+
+        builder: (context, state) {
+          if (state is LoadingHomeState) {
+            return Center(child: CircularProgressIndicator());
+          }
+          if (state is SuccessHomeState) {
+            return ListView.builder(
+              itemBuilder: (context, index) {
+                return ImageItemWidget(
+                  image: _cubit.articles[index].urlToImage ?? dummyImage,
+                  title: _cubit.articles[index].title ?? "",
+                  onTap: () {},
+                );
+              },
+              itemCount: _cubit.articles.length,
+            );
+          }
+          if (state is ErrorHomeState) {
+            return Center(
+              child: Text(
+                _cubit.errorMassage,
+                style: TextStyle(fontSize: 30, color: Color(0xffFFFFFF)),
+              ),
+            );
+          }
+          return SizedBox.shrink();
         },
-        itemCount: articles.length,
       ),
     );
-  }
-
-  Future<void> getNews() async {
-    isLoading = true;
-    setState(() {});
-    final result = await HomeApi.getNews();
-    switch (result) {
-      case SuccessApi<NewsModel>():
-        articles = result.data.articles ?? [];
-        isLoading = false;
-      case ErrorApi<NewsModel>():
-        errorMassage = result.errorMassage;
-        isLoading = true;
-
-        break;
-      default:
-    }
-    setState(() {});
   }
 }
 
