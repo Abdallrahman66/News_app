@@ -13,13 +13,7 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  late final HomeCubit _cubit;
-  @override
-  void initState() {
-    super.initState();
-    _cubit = HomeCubit();
-    _cubit.getNews();
-  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +25,7 @@ class _HomeScreenState extends State<HomeScreen> {
         centerTitle: true,
       ),
       body: BlocBuilder<HomeCubit, HomeState>(
-        bloc: _cubit,
+        bloc: HomeCubit()..getNews(),
 
         builder: (context, state) {
           if (state is LoadingHomeState) {
@@ -41,18 +35,18 @@ class _HomeScreenState extends State<HomeScreen> {
             return ListView.builder(
               itemBuilder: (context, index) {
                 return ImageItemWidget(
-                  image: _cubit.articles[index].urlToImage ?? dummyImage,
-                  title: _cubit.articles[index].title ?? "",
+                  image: state.articles[index].urlToImage ?? dummyImage,
+                  title: state.articles[index].title ?? "",
                   onTap: () {},
                 );
               },
-              itemCount: _cubit.articles.length,
+              itemCount: state.articles.length,
             );
           }
           if (state is ErrorHomeState) {
             return Center(
               child: Text(
-                _cubit.errorMassage,
+                state.errorMassage,
                 style: TextStyle(fontSize: 30, color: Color(0xffFFFFFF)),
               ),
             );
