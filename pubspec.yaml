@@ -37,6 +37,7 @@ dependencies:
   cached_network_image: ^3.4.1
   http: ^1.6.0
   shimmer_animation: ^2.2.2+1
+  bloc: ^9.2.0
 
 dev_dependencies:
   flutter_test:

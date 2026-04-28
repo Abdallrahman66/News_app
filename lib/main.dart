@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:news_app/features/screens/home_screen.dart';
+import 'package:news_app/features/view/screens/home_screen.dart';
 
 void main() {
   runApp(const MyApp());
 }
 
-class MyApp extends StatelessWidget {
+class MyApp extends StatelessWidget {  
   const MyApp({super.key});
 
  

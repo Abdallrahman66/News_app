@@ -4,7 +4,7 @@ import 'package:news_app/features/Home/data/api/home_api.dart';
 
 import 'package:news_app/features/Home/data/model/news_model.dart';
 
-import 'package:news_app/features/widgets/image_item_widget.dart';
+import 'package:news_app/features/view/widgets/image_item_widget.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
