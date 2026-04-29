@@ -13,46 +13,45 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-
-
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Color(0xff202020),
-      appBar: AppBar(
-        backgroundColor: Color(0xff1877F2),
-        title: Text('News App', style: Theme.of(context).textTheme.bodyLarge),
-        centerTitle: true,
-      ),
-      body: BlocBuilder<HomeCubit, HomeState>(
-        bloc: HomeCubit()..getNews(),
-
-        builder: (context, state) {
-          if (state is LoadingHomeState) {
-            return Center(child: CircularProgressIndicator());
-          }
-          if (state is SuccessHomeState) {
-            return ListView.builder(
-              itemBuilder: (context, index) {
-                return ImageItemWidget(
-                  image: state.articles[index].urlToImage ?? dummyImage,
-                  title: state.articles[index].title ?? "",
-                  onTap: () {},
-                );
-              },
-              itemCount: state.articles.length,
-            );
-          }
-          if (state is ErrorHomeState) {
-            return Center(
-              child: Text(
-                state.errorMassage,
-                style: TextStyle(fontSize: 30, color: Color(0xffFFFFFF)),
-              ),
-            );
-          }
-          return SizedBox.shrink();
-        },
+    return BlocProvider<HomeCubit>(
+      create: (context) => HomeCubit()..getNews(),
+      child: Scaffold(
+        backgroundColor: Color(0xff202020),
+        appBar: AppBar(
+          backgroundColor: Color(0xff1877F2),
+          title: Text('News App', style: Theme.of(context).textTheme.bodyLarge),
+          centerTitle: true,
+        ),
+        body: BlocBuilder<HomeCubit, HomeState>(
+          builder: (context, state) {
+            if (state is LoadingHomeState) {
+              return Center(child: CircularProgressIndicator());
+            }
+            if (state is SuccessHomeState) {
+              return ListView.builder(
+                itemBuilder: (context, index) {
+                  return ImageItemWidget(
+                    image: state.articles[index].urlToImage ?? dummyImage,
+                    title: state.articles[index].title ?? "",
+                    onTap: () {},
+                  );
+                },
+                itemCount: state.articles.length,
+              );
+            }
+            if (state is ErrorHomeState) {
+              return Center(
+                child: Text(
+                  state.errorMassage,
+                  style: TextStyle(fontSize: 30, color: Color(0xffFFFFFF)),
+                ),
+              );
+            }
+            return SizedBox.shrink();
+          },
+        ),
       ),
     );
   }
