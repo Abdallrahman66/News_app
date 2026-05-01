@@ -1,6 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:news_app/features/view/widgets/customc_cache_networkImage_widget.dart';
+import 'package:news_app/features/Home/presentation/view/widgets/customc_cache_networkImage_widget.dart';
 
 class ImageItemWidget extends StatelessWidget {
   const ImageItemWidget({

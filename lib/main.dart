@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 // import 'package:flutter_bloc/flutter_bloc.dart';
 // import 'package:news_app/core/utils/bloc_observer.dart';
-import 'package:news_app/features/view/screens/home_screen.dart';
+import 'package:news_app/features/Home/presentation/view/screens/home_screen.dart';
 
 void main() {
 //  Bloc.observer=  MyBlocObserver();

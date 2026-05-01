@@ -1,12 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:news_app/features/Home/data/repo/data_source/home_local_data_source_imp.dart';
-import 'package:news_app/features/Home/data/repo/data_source/home_remote_data_source_imp.dart';
-import 'package:news_app/features/Home/data/repo/repository/home_repository_imp.dart';
+import 'package:news_app/features/Home/domain/use_case/get_news_use_case.dart';
 
-import 'package:news_app/features/view/widgets/image_item_widget.dart';
-import 'package:news_app/features/view_model/home_cubit.dart';
-import 'package:news_app/features/view_model/home_state.dart';
+import 'package:news_app/features/Home/presentation/view/widgets/image_item_widget.dart';
+import 'package:news_app/features/Home/presentation/view_model/home_cubit.dart';
+import 'package:news_app/features/Home/presentation/view_model/home_state.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -21,9 +19,8 @@ class _HomeScreenState extends State<HomeScreen> {
 
   void initState() {
     super.initState();
-    var dataSource = HomeRemoteDataSourceImp();
-    var repo = HomeRepositoryImp(dataSource);
-    _cubit = HomeCubit(repository: repo);
+  
+    _cubit = HomeCubit(getNewsUseCaseInjectable());
     _cubit.getNews();
   }
 
@@ -46,8 +43,8 @@ class _HomeScreenState extends State<HomeScreen> {
             return ListView.builder(
               itemBuilder: (context, index) {
                 return ImageItemWidget(
-                  image: state.articles[index].urlToImage ?? dummyImage,
-                  title: state.articles[index].title ?? "",
+                  image: state.articles[index].urlToImage ,
+                  title: state.articles[index].title,
                   onTap: () {},
                 );
               },
@@ -68,6 +65,3 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 }
-
-String dummyImage =
-    'https://images.theconversation.com/files/651621/original/file-20250226-32-jxjhmy.jpg?ixlib=rb-4.1.0&rect=0%2C0%2C5991%2C3997&q=20&auto=format&w=320&fit=clip&dpr=2&usm=12&cs=strip';

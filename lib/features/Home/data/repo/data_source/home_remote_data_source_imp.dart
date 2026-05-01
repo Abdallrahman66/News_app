@@ -1,33 +1,28 @@
-import 'dart:convert';
-import 'dart:io';
-import 'package:http/http.dart' as http;
 import 'package:news_app/core/network/result_api.dart';
-import 'package:news_app/features/Home/data/model/news_model.dart';
-import 'package:news_app/features/Home/data/repo/data_source/home_data_source.dart';
+import 'package:news_app/features/Home/data/api/home_api.dart';
+import 'package:news_app/features/Home/data/model/news_dto.dart';
+
+import 'package:news_app/features/Home/domain/entity/news_model_entity.dart';
+
+import 'package:news_app/features/Home/domain/repo/data_source/home_data_source_interface.dart';
 
 class HomeRemoteDataSourceImp implements HomeDataSource {
-  @override
-  Future<ResultApi<NewsModel>> getNews() async {
-    //https://newsapi.org/v2/everything?q=bitcoin&apiKey=484d353a4b014e99a4561e0f2b8f125a
-    try {
-      Uri url = Uri.https("newsapi.org", "/v2/everything", {
-        "q": "bitcoin",
-        "apiKey": "484d353a4b014e99a4561e0f2b8f125a",
-      });
+  HomeRemoteDataSourceImp(this._api);
+  final HomeApi _api;
 
-      var response = await http.get(url);
-      if (response.statusCode >= 200 && response.statusCode < 300) {
-        String responseBody = response.body;
-        Map<String, dynamic> json = jsonDecode(responseBody);
-        final model = NewsModel.fromJson(json);
-        return SuccessApi<NewsModel>(model);
-      } else {
-        return ErrorApi<NewsModel>("please try again");
-      }
-    } on SocketException {
-      return ErrorApi<NewsModel>("No Internet connection");
-    } catch (e) {
-      return ErrorApi<NewsModel>("Error from Api ");
+  @override
+  Future<ResultApi<NewsEntity>> getNews() async {
+    final result = await _api.getNews();
+
+    switch (result) {
+      case SuccessApi<NewsDto>():
+        final newsDto = result.data;
+        return SuccessApi<NewsEntity>(newsDto.toEntity());
+      case ErrorApi<NewsDto>():
+        return ErrorApi<NewsEntity>(result.errorMassage);
     }
   }
 }
+
+HomeDataSource homeDataSourceInjectable() 
+=> HomeRemoteDataSourceImp(HomeApi());
