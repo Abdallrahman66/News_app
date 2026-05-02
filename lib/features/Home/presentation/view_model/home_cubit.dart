@@ -6,7 +6,7 @@ import 'package:news_app/features/Home/domain/use_case/get_news_use_case.dart';
 import 'package:news_app/features/Home/presentation/view_model/home_state.dart';
 
 class HomeCubit extends Cubit<HomeState> {
-  HomeCubit(newsUseCaseInjectable, {this.getNewsUseCase}) : super(InitHomeState());
+  HomeCubit( this.getNewsUseCase) : super(InitHomeState());
   final GetNewsUseCase? getNewsUseCase;
 
   Future<void> getNews() async {
